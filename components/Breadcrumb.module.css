@@ -1,0 +1,29 @@
+.breadcrumb {
+  margin-bottom: 2rem;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.item a {
+  transition: color 0.2s;
+}
+
+.item a:hover {
+  color: #000;
+}
+
+.separator {
+  color: #999;
+}
+
+.current {
+  color: #000;
+  font-weight: 500;
+}

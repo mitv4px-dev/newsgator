@@ -1,0 +1,385 @@
+/* ========================================
+   HEADER - NewsGator Redesign
+   Clean, minimal navigation inspired by Bloomberg/Apple News
+   ======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-secondary);
+  height: var(--header-height);
+  border-bottom: 1px solid var(--border-light);
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.header.scrolled {
+  height: 52px;
+  box-shadow: var(--shadow-md);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* Logo */
+.logo {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  transition: color var(--duration-fast) var(--ease-default);
+  flex-shrink: 0;
+}
+
+.logo:hover {
+  color: var(--accent-primary);
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav a {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-default);
+  position: relative;
+  padding: var(--space-1) 0;
+}
+
+.nav a:hover {
+  color: var(--text-primary);
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  transition: width var(--duration-normal) var(--ease-default);
+  border-radius: var(--radius-full);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Header Actions */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.searchBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.searchBtn:hover {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  transform: translateY(-1px);
+}
+
+/* Category Tabs */
+.categoryTabs {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.categoryTabsContainer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.categoryTabsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryTab {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-secondary);
+  background: transparent;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-default);
+  position: relative;
+}
+
+.categoryTab:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.categoryTab.active {
+  color: white;
+}
+
+/* Category Colors */
+.categoryTab.technology.active,
+.categoryTab.technology:hover {
+  background: var(--category-technology);
+  color: white;
+}
+
+.categoryTab.sports.active,
+.categoryTab.sports:hover {
+  background: var(--category-sports);
+  color: white;
+}
+
+.categoryTab.business.active,
+.categoryTab.business:hover {
+  background: var(--category-business);
+  color: white;
+}
+
+.categoryTab.lifestyle.active,
+.categoryTab.lifestyle:hover {
+  background: var(--category-lifestyle);
+  color: white;
+}
+
+.categoryTab.showbiz.active,
+.categoryTab.showbiz:hover {
+  background: var(--category-showbiz);
+  color: white;
+}
+
+/* Search Overlay */
+.searchOverlay {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+  animation: slideDown var(--duration-normal) var(--ease-default);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.searchForm {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.searchInput {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  font-family: var(--font-sans);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  outline: none;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.searchInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+.searchInput:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+.searchSubmit {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  background: var(--accent-primary);
+  color: white;
+  border-radius: var(--radius-lg);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.searchSubmit:hover {
+  background: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+.searchClose {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-2xl);
+  color: var(--text-tertiary);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.searchClose:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+  
+  .categoryTabsContainer {
+    padding: 0 var(--space-4);
+  }
+  
+  .nav {
+    gap: var(--space-4);
+  }
+  
+  .nav a {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: var(--header-height-mobile);
+  }
+
+  .header.scrolled {
+    height: 48px;
+  }
+
+  .container {
+    padding: 0 var(--space-3);
+    gap: var(--space-4);
+  }
+  
+  .nav {
+    display: none;
+  }
+  
+  .logo {
+    font-size: var(--text-base);
+  }
+
+  .headerActions {
+    gap: var(--space-2);
+  }
+
+  .searchBtn {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .searchOverlay {
+    padding: var(--space-3);
+  }
+
+  .searchForm {
+    flex-wrap: wrap;
+  }
+
+  .searchInput {
+    width: 100%;
+    flex: none;
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .searchSubmit {
+    flex: 1;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .searchClose {
+    width: 36px;
+    height: 36px;
+  }
+
+  .categoryTab {
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .categoryTabsContainer {
+    padding: 0 var(--space-3);
+    gap: var(--space-1);
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 768px) and (orientation: landscape) {
+  .header {
+    height: 48px;
+  }
+  
+  .categoryTabs {
+    display: none;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 375px) {
+  .logo {
+    font-size: var(--text-sm);
+  }
+  
+  .searchBtn {
+    font-size: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .searchBtn::before {
+    content: '🔍';
+    font-size: var(--text-base);
+  }
+}

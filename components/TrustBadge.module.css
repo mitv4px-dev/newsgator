@@ -1,0 +1,164 @@
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+}
+
+.badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.score {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Badge levels */
+.high {
+  background: #10b981;
+  color: #fff;
+}
+
+.medium {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.low {
+  background: #ef4444;
+  color: #fff;
+}
+
+.unverified {
+  background: #6b7280;
+  color: #fff;
+}
+
+/* Details section */
+.details {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.stat {
+  color: #666;
+}
+
+.verified {
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* Explanation modal */
+.explanation {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 1000;
+  width: 320px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.explanationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.explanationHeader h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.closeBtn:hover {
+  color: #000;
+}
+
+.explanationContent {
+  padding: 1rem;
+}
+
+.explanationContent p {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.explanationContent ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.5rem;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.explanationContent li {
+  margin-bottom: 0.5rem;
+}
+
+.note {
+  font-size: 0.8rem !important;
+  color: #6b7280 !important;
+  font-style: italic;
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .explanation {
+    width: 280px;
+  }
+}

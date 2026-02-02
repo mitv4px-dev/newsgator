@@ -1,0 +1,846 @@
+/**
+ * Free News Sources Configuration
+ * These are publicly available RSS feeds that don't require API keys
+ */
+
+export interface NewsSourceConfig {
+  id: string;
+  name: string;
+  type: 'rss' | 'api';
+  url: string;
+  category: string;
+  region: string;
+  language: string;
+  trustTier: 'high' | 'medium' | 'low';
+  updateFrequency: string; // cron expression
+  enabled: boolean;
+}
+
+export const FREE_RSS_SOURCES: NewsSourceConfig[] = [
+  // Technology
+  {
+    id: 'techcrunch',
+    name: 'TechCrunch',
+    type: 'rss',
+    url: 'https://techcrunch.com/feed/',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *', // Every 30 minutes
+    enabled: true,
+  },
+  {
+    id: 'ars-technica',
+    name: 'Ars Technica',
+    type: 'rss',
+    url: 'https://feeds.arstechnica.com/arstechnica/index',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'the-verge',
+    name: 'The Verge',
+    type: 'rss',
+    url: 'https://www.theverge.com/rss/index.xml',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'wired',
+    name: 'Wired',
+    type: 'rss',
+    url: 'https://www.wired.com/feed/rss',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // World News
+  {
+    id: 'bbc-world',
+    name: 'BBC World',
+    type: 'rss',
+    url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+    category: 'World',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/15 * * * *', // Every 15 minutes
+    enabled: true,
+  },
+  {
+    id: 'reuters-world',
+    name: 'Reuters World',
+    type: 'rss',
+    url: 'https://www.reutersagency.com/feed/?taxonomy=best-sectors&post_type=best',
+    category: 'World',
+    region: 'Global',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/15 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'npr-news',
+    name: 'NPR News',
+    type: 'rss',
+    url: 'https://feeds.npr.org/1001/rss.xml',
+    category: 'World',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/20 * * * *',
+    enabled: true,
+  },
+
+  // Business
+  {
+    id: 'bbc-business',
+    name: 'BBC Business',
+    type: 'rss',
+    url: 'https://feeds.bbci.co.uk/news/business/rss.xml',
+    category: 'Business',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'cnbc',
+    name: 'CNBC',
+    type: 'rss',
+    url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html',
+    category: 'Business',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // Sports
+  {
+    id: 'espn',
+    name: 'ESPN',
+    type: 'rss',
+    url: 'https://www.espn.com/espn/rss/news',
+    category: 'Sports',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'bbc-sport',
+    name: 'BBC Sport',
+    type: 'rss',
+    url: 'https://feeds.bbci.co.uk/sport/rss.xml',
+    category: 'Sports',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // Entertainment/Showbiz
+  {
+    id: 'bbc-entertainment',
+    name: 'BBC Entertainment',
+    type: 'rss',
+    url: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',
+    category: 'Showbiz',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/60 * * * *', // Every hour
+    enabled: true,
+  },
+
+  // Science
+  {
+    id: 'bbc-science',
+    name: 'BBC Science',
+    type: 'rss',
+    url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml',
+    category: 'Technology',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/60 * * * *',
+    enabled: true,
+  },
+
+  // Lifestyle
+  {
+    id: 'lifehacker',
+    name: 'Lifehacker',
+    type: 'rss',
+    url: 'https://lifehacker.com/rss',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 * * * *', // Every hour
+    enabled: true,
+  },
+
+  // Additional Technology Sources
+  {
+    id: 'hacker-news',
+    name: 'Hacker News',
+    type: 'rss',
+    url: 'https://hnrss.org/frontpage',
+    category: 'Technology',
+    region: 'Global',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'engadget',
+    name: 'Engadget',
+    type: 'rss',
+    url: 'https://www.engadget.com/rss.xml',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'cnet',
+    name: 'CNET',
+    type: 'rss',
+    url: 'https://www.cnet.com/rss/news/',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'mit-tech-review',
+    name: 'MIT Technology Review',
+    type: 'rss',
+    url: 'https://www.technologyreview.com/feed/',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+
+  // Additional Business Sources
+  {
+    id: 'forbes',
+    name: 'Forbes',
+    type: 'rss',
+    url: 'https://www.forbes.com/real-time/feed2/',
+    category: 'Business',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'bloomberg',
+    name: 'Bloomberg',
+    type: 'rss',
+    url: 'https://www.bloomberg.com/feed/podcast/etf-report.xml',
+    category: 'Business',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'marketwatch',
+    name: 'MarketWatch',
+    type: 'rss',
+    url: 'https://www.marketwatch.com/rss/topstories',
+    category: 'Business',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'financial-times',
+    name: 'Financial Times',
+    type: 'rss',
+    url: 'https://www.ft.com/?format=rss',
+    category: 'Business',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // Additional Sports Sources
+  {
+    id: 'sky-sports',
+    name: 'Sky Sports',
+    type: 'rss',
+    url: 'https://www.skysports.com/rss/12040',
+    category: 'Sports',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'sports-illustrated',
+    name: 'Sports Illustrated',
+    type: 'rss',
+    url: 'https://www.si.com/rss/si_topstories.rss',
+    category: 'Sports',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'bleacher-report',
+    name: 'Bleacher Report',
+    type: 'rss',
+    url: 'https://bleacherreport.com/articles/feed',
+    category: 'Sports',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // Additional Entertainment/Showbiz Sources
+  {
+    id: 'variety',
+    name: 'Variety',
+    type: 'rss',
+    url: 'https://variety.com/feed/',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/60 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'hollywood-reporter',
+    name: 'Hollywood Reporter',
+    type: 'rss',
+    url: 'https://www.hollywoodreporter.com/feed/',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/60 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'entertainment-weekly',
+    name: 'Entertainment Weekly',
+    type: 'rss',
+    url: 'https://ew.com/feed/',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/60 * * * *',
+    enabled: true,
+  },
+
+  // Additional World News Sources
+  {
+    id: 'al-jazeera',
+    name: 'Al Jazeera',
+    type: 'rss',
+    url: 'https://www.aljazeera.com/xml/rss/all.xml',
+    category: 'World',
+    region: 'Qatar',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/15 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'guardian',
+    name: 'The Guardian',
+    type: 'rss',
+    url: 'https://www.theguardian.com/world/rss',
+    category: 'World',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/15 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'cnn-world',
+    name: 'CNN World',
+    type: 'rss',
+    url: 'http://rss.cnn.com/rss/cnn_world.rss',
+    category: 'World',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/15 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'abc-news',
+    name: 'ABC News',
+    type: 'rss',
+    url: 'https://abcnews.go.com/abcnews/topstories',
+    category: 'World',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/20 * * * *',
+    enabled: true,
+  },
+
+  // Additional Lifestyle Sources
+  {
+    id: 'bon-appetit',
+    name: 'Bon Appétit',
+    type: 'rss',
+    url: 'https://www.bonappetit.com/feed/rss',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'gq',
+    name: 'GQ',
+    type: 'rss',
+    url: 'https://www.gq.com/feed/rss',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'vogue',
+    name: 'Vogue',
+    type: 'rss',
+    url: 'https://www.vogue.com/feed/rss',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'mens-health',
+    name: "Men's Health",
+    type: 'rss',
+    url: 'https://www.menshealth.com/rss/all.xml/',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+
+  // Science & Health
+  {
+    id: 'scientific-american',
+    name: 'Scientific American',
+    type: 'rss',
+    url: 'http://rss.sciam.com/ScientificAmerican-Global',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'nature-news',
+    name: 'Nature News',
+    type: 'rss',
+    url: 'https://www.nature.com/nature.rss',
+    category: 'Technology',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'new-scientist',
+    name: 'New Scientist',
+    type: 'rss',
+    url: 'https://www.newscientist.com/feed/home',
+    category: 'Technology',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+
+  // Gaming & Esports
+  {
+    id: 'ign',
+    name: 'IGN',
+    type: 'rss',
+    url: 'https://feeds.ign.com/ign/all',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'polygon',
+    name: 'Polygon',
+    type: 'rss',
+    url: 'https://www.polygon.com/rss/index.xml',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'kotaku',
+    name: 'Kotaku',
+    type: 'rss',
+    url: 'https://kotaku.com/rss',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // International News
+  {
+    id: 'france24',
+    name: 'France 24',
+    type: 'rss',
+    url: 'https://www.france24.com/en/rss',
+    category: 'World',
+    region: 'France',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/20 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'dw-news',
+    name: 'Deutsche Welle',
+    type: 'rss',
+    url: 'https://rss.dw.com/xml/rss-en-all',
+    category: 'World',
+    region: 'Germany',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/20 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'south-china-morning-post',
+    name: 'South China Morning Post',
+    type: 'rss',
+    url: 'https://www.scmp.com/rss/91/feed',
+    category: 'World',
+    region: 'Hong Kong',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'japan-times',
+    name: 'The Japan Times',
+    type: 'rss',
+    url: 'https://www.japantimes.co.jp/feed/',
+    category: 'World',
+    region: 'Japan',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+
+  // Environment & Climate
+  {
+    id: 'grist',
+    name: 'Grist',
+    type: 'rss',
+    url: 'https://grist.org/feed/',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'treehugger',
+    name: 'Treehugger',
+    type: 'rss',
+    url: 'https://www.treehugger.com/feeds/rss',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+
+  // Food & Cooking
+  {
+    id: 'serious-eats',
+    name: 'Serious Eats',
+    type: 'rss',
+    url: 'https://www.seriouseats.com/feed/recipes',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */3 * * *',
+    enabled: true,
+  },
+  {
+    id: 'food52',
+    name: 'Food52',
+    type: 'rss',
+    url: 'https://food52.com/blog.rss',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */3 * * *',
+    enabled: true,
+  },
+
+  // Design & Architecture
+  {
+    id: 'dezeen',
+    name: 'Dezeen',
+    type: 'rss',
+    url: 'https://www.dezeen.com/feed/',
+    category: 'Lifestyle',
+    region: 'UK',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'archdaily',
+    name: 'ArchDaily',
+    type: 'rss',
+    url: 'https://www.archdaily.com/feed/',
+    category: 'Lifestyle',
+    region: 'Global',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */2 * * *',
+    enabled: true,
+  },
+
+  // Automotive
+  {
+    id: 'autoblog',
+    name: 'Autoblog',
+    type: 'rss',
+    url: 'https://www.autoblog.com/rss.xml',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/60 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'car-and-driver',
+    name: 'Car and Driver',
+    type: 'rss',
+    url: 'https://www.caranddriver.com/rss/all.xml/',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/60 * * * *',
+    enabled: true,
+  },
+
+  // Space & Astronomy
+  {
+    id: 'space-com',
+    name: 'Space.com',
+    type: 'rss',
+    url: 'https://www.space.com/feeds/all',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'nasa-news',
+    name: 'NASA News',
+    type: 'rss',
+    url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss',
+    category: 'Technology',
+    region: 'US',
+    language: 'en',
+    trustTier: 'high',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+
+  // Travel
+  {
+    id: 'lonely-planet',
+    name: 'Lonely Planet',
+    type: 'rss',
+    url: 'https://www.lonelyplanet.com/feed/rss',
+    category: 'Lifestyle',
+    region: 'Global',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */3 * * *',
+    enabled: true,
+  },
+  {
+    id: 'conde-nast-traveler',
+    name: 'Condé Nast Traveler',
+    type: 'rss',
+    url: 'https://www.cntraveler.com/feed/rss',
+    category: 'Lifestyle',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 */3 * * *',
+    enabled: true,
+  },
+
+  // Music
+  {
+    id: 'pitchfork',
+    name: 'Pitchfork',
+    type: 'rss',
+    url: 'https://pitchfork.com/rss/news/',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'rolling-stone',
+    name: 'Rolling Stone',
+    type: 'rss',
+    url: 'https://www.rollingstone.com/feed/',
+    category: 'Showbiz',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '0 * * * *',
+    enabled: true,
+  },
+
+  // Cryptocurrency & Blockchain
+  {
+    id: 'coindesk',
+    name: 'CoinDesk',
+    type: 'rss',
+    url: 'https://www.coindesk.com/arc/outboundfeeds/rss/',
+    category: 'Business',
+    region: 'US',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+  {
+    id: 'cointelegraph',
+    name: 'Cointelegraph',
+    type: 'rss',
+    url: 'https://cointelegraph.com/rss',
+    category: 'Business',
+    region: 'Global',
+    language: 'en',
+    trustTier: 'medium',
+    updateFrequency: '*/30 * * * *',
+    enabled: true,
+  },
+];
+
+// Get sources by category
+export function getSourcesByCategory(category: string): NewsSourceConfig[] {
+  return FREE_RSS_SOURCES.filter(
+    (source) => source.category === category && source.enabled
+  );
+}
+
+// Get sources by trust tier
+export function getSourcesByTrustTier(tier: 'high' | 'medium' | 'low'): NewsSourceConfig[] {
+  return FREE_RSS_SOURCES.filter(
+    (source) => source.trustTier === tier && source.enabled
+  );
+}
+
+// Get all enabled sources
+export function getEnabledSources(): NewsSourceConfig[] {
+  return FREE_RSS_SOURCES.filter((source) => source.enabled);
+}
+
+// Get trust score based on tier
+export function getTrustScoreForTier(tier: 'high' | 'medium' | 'low'): number {
+  switch (tier) {
+    case 'high':
+      return 85;
+    case 'medium':
+      return 70;
+    case 'low':
+      return 50;
+    default:
+      return 60;
+  }
+}
+
+export default FREE_RSS_SOURCES;

@@ -1,0 +1,64 @@
+/* ========================================
+   THEME TOGGLE - NewsGator Redesign
+   Clean toggle switch for light/dark mode
+   ======================================== */
+
+.themeToggle {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  transition: background var(--duration-fast) var(--ease-default);
+}
+
+.themeToggle:hover {
+  background: var(--bg-tertiary);
+}
+
+.toggleTrack {
+  width: 48px;
+  height: 26px;
+  background: var(--border-medium);
+  border-radius: var(--radius-full);
+  position: relative;
+  transition: background var(--duration-normal) var(--ease-default);
+}
+
+.light .toggleTrack {
+  background: var(--bg-tertiary);
+}
+
+.dark .toggleTrack {
+  background: var(--accent-primary);
+}
+
+.toggleThumb {
+  width: 22px;
+  height: 22px;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all var(--duration-normal) var(--ease-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.dark .toggleThumb {
+  transform: translateX(22px);
+  background: var(--bg-tertiary);
+}
+
+.icon {
+  font-size: 12px;
+  transition: transform var(--duration-normal) var(--ease-default);
+}
+
+.themeToggle:hover .toggleThumb {
+  box-shadow: var(--shadow-md);
+}

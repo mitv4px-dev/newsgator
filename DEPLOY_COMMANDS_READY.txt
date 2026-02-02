@@ -1,0 +1,113 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║              🚀 NEWSGATOR DEPLOYMENT COMMANDS - READY!              ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Your MongoDB Connection String (Complete):
+mongodb+srv://sahilkouls_db_user:4FeJB0dxkRKdOwoc@newsgator.jb1crzy.mongodb.net/newsgator?retryWrites=true&w=majority
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 STEP 1: DEPLOY BACKEND TO RAILWAY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Copy and paste these commands in your terminal:
+
+cd server
+
+railway login
+
+railway init
+
+railway variables set NODE_ENV=production
+
+railway variables set PORT=3001
+
+railway variables set MONGODB_URI="mongodb+srv://sahilkouls_db_user:4FeJB0dxkRKdOwoc@newsgator.jb1crzy.mongodb.net/newsgator?retryWrites=true&w=majority"
+
+railway variables set CORS_ORIGIN="https://newsgator.vercel.app"
+
+railway variables set ENABLE_SCHEDULED_INGESTION=true
+
+railway variables set NEWSAPI_KEY="e6b60b5f7988404181c8cf25d5b1fa05"
+
+railway up
+
+railway domain
+
+cd ..
+
+⚠️  SAVE THE RAILWAY URL - You'll need it for Step 2!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 STEP 2: DEPLOY FRONTEND TO VERCEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+vercel login
+
+vercel --prod
+
+After deployment:
+1. Go to Vercel Dashboard → Your Project → Settings → Environment Variables
+2. Add: NEXT_PUBLIC_API_URL = [YOUR_RAILWAY_URL_FROM_STEP_1]
+3. Redeploy: vercel --prod
+
+⚠️  SAVE THE VERCEL URL - You'll need it for Step 3!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 STEP 3: UPDATE CORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+cd server
+
+railway variables set CORS_ORIGIN="[YOUR_VERCEL_URL_FROM_STEP_2]"
+
+cd ..
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 STEP 4: TRIGGER FIRST CONTENT FETCH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+curl -X POST [YOUR_RAILWAY_URL]/api/admin/auto-refresh/trigger \
+  -H "Content-Type: application/json" \
+  -d '{"priority":"high"}'
+
+Wait 1-2 minutes, then visit your Vercel URL to see articles!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 DONE!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your NewsGator will be live at:
+  Frontend: https://[your-app].vercel.app
+  Backend:  https://[your-app].railway.app
+
+💰 Cost: $0/month forever!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 CREDENTIALS SAVED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MongoDB:
+  URI: mongodb+srv://sahilkouls_db_user:4FeJB0dxkRKdOwoc@newsgator.jb1crzy.mongodb.net/newsgator
+  Username: sahilkouls_db_user
+  Password: 4FeJB0dxkRKdOwoc
+  Cluster: newsgator.jb1crzy.mongodb.net
+
+Services:
+  - MongoDB Atlas (Database) ✓
+  - Railway (Backend API)
+  - Vercel (Frontend)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 START DEPLOYMENT NOW!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open your terminal and run the commands from STEP 1 above!

@@ -6,15 +6,17 @@ const isServer = typeof window === 'undefined';
 
 // Get the appropriate base URL
 const getBaseURL = () => {
-  // In production, always use the backend URL directly
+  // Always try to use Next.js API routes first (they have mock data)
+  if (!isServer) {
+    return '/api';
+  }
+  
+  // On server side, try backend first, fallback to API routes
   if (BACKEND_URL && BACKEND_URL !== 'http://localhost:3001') {
     return `${BACKEND_URL}/api`;
   }
   
-  // In development, use server-side backend URL or client-side proxy
-  if (isServer) {
-    return `${BACKEND_URL}/api`;
-  }
+  // Fallback to Next.js API routes
   return '/api';
 };
 
